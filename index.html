@@ -3,61 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sairam Veerasurla - Portfolio</title>
+  <title>Sairam Veerasurla — Data Science &amp; Quant Trading</title>
   <link rel="stylesheet" href="./css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
   <!-- HEADER -->
   <header>
-    <h1>Sairam Veerasurla</h1>
-    <img src="./images/IMG_1508.jpg" alt="Logo" style="max-height: 50px;" />
+    <div class="header-brand">
+      <h1>Sairam Veerasurla</h1>
+      <span class="ticker">QUANT / DS</span>
+    </div>
+    <nav>
+      <a href="./index.html" class="active">Home</a>
+      <a href="./project.html">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <a href="./index.html">Home</a>
-    <a href="./project.html">Projects</a>
-  </nav>
-
-  <!-- MAIN CONTENT -->
   <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
-      <h2>Hello, I'm Sairam Veerasurla</h2>
-      <p>Pursing to be a Quantitative trader.</p>
-      <a href="#contact" class="btn">Contact Me</a>
+      <p class="hero-tag">Data Science · Quantitative Trading · Machine Learning</p>
+      <h2>Turning Market Data<br>Into Measurable Edge</h2>
+      <p>Junior at UNC Charlotte studying Data Science, building systematic trading strategies, predictive models, and analytics pipelines from real personal trading data.</p>
+      <div class="hero-btns">
+        <a href="./project.html" class="btn btn-primary">View Projects</a>
+        <a href="https://www.linkedin.com/in/sairam-veerasurla/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section class="about">
-      <h3>About Me</h3>
-      <p>I’m a junior student at UNC Charlotte pursing a data science degree and hoping to be Quantitative trader</p>
+    <!-- STAT BAR -->
+    <div class="stat-bar">
+      <div class="stat-item">
+        <span class="stat-value">1,153</span>
+        <span class="stat-label">Options Trades Analyzed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">26</span>
+        <span class="stat-label">Tickers Backtested</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">6,500+</span>
+        <span class="stat-label">Signals Generated</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">160k+</span>
+        <span class="stat-label">Rows Processed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">1.39</span>
+        <span class="stat-label">Sharpe Ratio (Gap-Fade)</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <div class="section-line"></div>
+        <p>Building the analytical foundation to become a quantitative trader.</p>
+      </div>
+      <div class="about-inner">
+        <div class="about-text">
+          <p>
+            I'm a junior at <strong>UNC Charlotte</strong> pursuing a B.S. in Computer Science with a concentration in Data Science (graduating May 2026). My work sits at the intersection of systematic trading research and data engineering.
+          </p>
+          <p>
+            Every project here is built from <strong>real personal trading data</strong> — cleaning raw Webull exports, implementing FIFO lot-matching, engineering features, and applying machine learning to uncover structure in my own trade history.
+          </p>
+          <p>
+            Outside of trading research I enjoy building ETL pipelines, creating multi-panel dashboards, and exploring unsupervised methods to find patterns that pure P&amp;L metrics miss.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h4>Languages</h4>
+            <div class="skill-tags">
+              <span class="tag blue">Python</span>
+              <span class="tag blue">SQL</span>
+              <span class="tag blue">Java</span>
+              <span class="tag blue">C++</span>
+              <span class="tag blue">JavaScript</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Data &amp; ML</h4>
+            <div class="skill-tags">
+              <span class="tag cyan">pandas</span>
+              <span class="tag cyan">NumPy</span>
+              <span class="tag cyan">scikit-learn</span>
+              <span class="tag cyan">XGBoost</span>
+              <span class="tag cyan">Matplotlib</span>
+              <span class="tag cyan">Seaborn</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Finance / Trading</h4>
+            <div class="skill-tags">
+              <span class="tag green">Backtesting</span>
+              <span class="tag green">FIFO P&amp;L</span>
+              <span class="tag green">Options</span>
+              <span class="tag green">Pinescript</span>
+              <span class="tag green">yfinance</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Tools &amp; Platforms</h4>
+            <div class="skill-tags">
+              <span class="tag purple">Docker</span>
+              <span class="tag purple">Linux</span>
+              <span class="tag purple">Git</span>
+              <span class="tag purple">HTML/CSS</span>
+              <span class="tag purple">Jupyter</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section class="contact" id="contact">
-      <h3>Contact Me</h3>
-      <p>Feel free to reach out via the form below:</p>
-      <form>
-        <label>Name:<br><input type="text" name="your name" required /></label><br><br>
-        <label>Email:<br><input type="email" name="your email" required /></label><br><br>
-        <label>Message:<br><textarea name="message" rows="4" required></textarea></label><br><br>
-        <button type="submit">Send</button>
-      </form>
+    <!-- FEATURED PROJECTS -->
+    <section class="projects-section">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <div class="section-line"></div>
+        <p>A selection of data science and trading research projects — all built on real data.</p>
+      </div>
+      <div class="project-grid">
+
+        <!-- Macro Regime -->
+        <div class="project-card">
+          <div class="project-img-placeholder">📈</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge badge-orange">ML</span>
+              <span class="badge badge-cyan">XGBoost</span>
+            </div>
+            <h4>Macro Regime Prediction Model</h4>
+            <p>Preprocessed 160k+ rows of time-series across 26 tickers (2000–2026), trained XGBoost to filter trade signals, compared filtered vs unfiltered portfolio performance on Sharpe, drawdown, and return.</p>
+            <div class="project-metrics">
+              <span class="metric">160k+ rows</span>
+              <span class="metric">26 tickers</span>
+              <span class="metric">25+ years</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="./project.html" class="btn btn-outline btn-sm">Details</a>
+          </div>
+        </div>
+
+        <!-- Gap-Fade -->
+        <div class="project-card">
+          <div class="project-img-placeholder">⚡</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge badge-blue">Backtesting</span>
+              <span class="badge badge-green">Strategy</span>
+            </div>
+            <h4>Gap-Fade Trading Strategy</h4>
+            <p>Backtested gap-fade strategy across 26 tickers with 6,500+ trades. Engineered capital recycling system that boosted returns up to 4× by redistributing idle allocations to active tickers daily.</p>
+            <div class="project-metrics">
+              <span class="metric">Sharpe 1.39</span>
+              <span class="metric">Max DD -0.3%</span>
+              <span class="metric">SPY DD -55.2%</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="./project.html" class="btn btn-outline btn-sm">Details</a>
+          </div>
+        </div>
+
+        <!-- Trade Clustering -->
+        <div class="project-card">
+          <div class="project-img-placeholder">🔵</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge badge-purple">Clustering</span>
+              <span class="badge badge-cyan">Unsupervised</span>
+            </div>
+            <h4>Options Trade Clustering</h4>
+            <p>Applied K-Means and Ward Agglomerative clustering to 208 completed round-trip options trades. Identified a 19-trade high-performance cluster with 89.5% win rate vs predominantly negative broader groups.</p>
+            <div class="project-metrics">
+              <span class="metric">208 trades</span>
+              <span class="metric">89.5% win rate</span>
+              <span class="metric">k=3,4 elbow</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="./project.html" class="btn btn-outline btn-sm">Details</a>
+          </div>
+        </div>
+
+        <!-- Trade Regression -->
+        <div class="project-card">
+          <div class="project-img-placeholder">📉</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge badge-blue">Regression</span>
+              <span class="badge badge-orange">ML</span>
+            </div>
+            <h4>P&amp;L Regression Analysis</h4>
+            <p>Predicted continuous P&amp;L from engineered trade features using Linear Regression and Random Forest. Engineered a Revenge_Flag to isolate emotional trading sequences and measure their impact on model error.</p>
+            <div class="project-metrics">
+              <span class="metric">RF MSE 0.062</span>
+              <span class="metric">RF RMSE 0.248</span>
+              <span class="metric">Linear MSE 0.067</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="./project.html" class="btn btn-outline btn-sm">Details</a>
+          </div>
+        </div>
+
+        <!-- Trade Analysis -->
+        <div class="project-card">
+          <div class="project-img-placeholder">📊</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge badge-green">EDA</span>
+              <span class="badge badge-cyan">pandas</span>
+            </div>
+            <h4>Options Trading Analysis</h4>
+            <p>Analyzed 15 months of Webull options data. Implemented FIFO lot-matching to compute realized P&amp;L across 389 unique tickers. Built multi-panel dashboards revealing Thursday 9 AM as peak entry timing and April as strongest month.</p>
+            <div class="project-metrics">
+              <span class="metric">1,153 trades</span>
+              <span class="metric">389 tickers</span>
+              <span class="metric">FIFO P&amp;L</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="./project.html" class="btn btn-outline btn-sm">Details</a>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center; margin-top: 2.5rem;">
+        <a href="./project.html" class="btn btn-primary">See All Projects</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <div class="section-line"></div>
+        <p>Open to internships, research collaborations, and quant-adjacent opportunities.</p>
+      </div>
+      <div class="contact-inner">
+        <form>
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+          </div>
+          <input type="text" name="subject" placeholder="Subject" />
+          <textarea name="message" placeholder="Your message..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <p>&copy; Sairam Veerasurla</p>
-    <p>Connect with me:</p>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/sairam-veerasurla/">Linkedin</a> 
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/sairam-veerasurla/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="mailto:vreeram@charlotte.edu">Email</a>
     </div>
+    <p>&copy; 2026 Sairam Veerasurla &mdash; Data Science &amp; Quant Trading</p>
   </footer>
 
 </body>

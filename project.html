@@ -3,69 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Projects</title>
+  <title>Projects — Sairam Veerasurla</title>
   <link rel="stylesheet" href="./css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Projects-page-only overrides ── */
+    .projects-page { padding: 3rem 2rem 5rem; background: var(--bg); }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-size: 0.8rem;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(59,130,246,0.08);
+    }
+
+    /* Full-detail cards for the projects page */
+    .project-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .project-detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-detail-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 45px rgba(0,0,0,0.45);
+    }
+
+    .card-header {
+      padding: 1.4rem 1.4rem 0;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+    .icon-orange { background: rgba(249,115,22,0.15); }
+    .icon-blue   { background: rgba(59,130,246,0.15);  }
+    .icon-purple { background: rgba(168,85,247,0.15);  }
+    .icon-red    { background: rgba(239,68,68,0.15);   }
+    .icon-green  { background: rgba(34,197,94,0.15);   }
+    .icon-cyan   { background: rgba(6,182,212,0.15);   }
+
+    .card-tags {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--heading);
+    }
+
+    .card-body {
+      padding: 0 1.4rem;
+      flex: 1;
+    }
+
+    .card-body p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .card-body ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card-body ul li {
+      font-size: 0.82rem;
+      color: var(--text);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .card-body ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .card-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 1rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer {
+      padding: 0.9rem 1.4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .stack-list {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Roboto Mono', monospace;
+      margin-left: auto;
+    }
+  </style>
 </head>
 <body>
 
   <!-- HEADER -->
   <header>
-    <h1>Sairam Veerasurla</h1>
-    <img src="./images/IMG_1508.jpg" alt="Logo" style="max-height: 50px;" />
+    <div class="header-brand">
+      <h1>Sairam Veerasurla</h1>
+      <span class="ticker">QUANT / DS</span>
+    </div>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./project.html" class="active">Projects</a>
+      <a href="./index.html#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <a href="./index.html">Home</a>
-    <a href="./project.html">Projects</a>
-  </nav>
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h2>Projects</h2>
+    <p>Systematic trading research, machine learning models, and analytics pipelines — all built on real personal trading data.</p>
+  </div>
 
-  <!-- MAIN CONTENT -->
-  <main>
-    <h2>My Projects</h2>
+  <!-- PROJECTS -->
+  <main class="projects-page">
 
-    <div class="project-grid">
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">ML / Prediction</button>
+      <button class="filter-btn">Backtesting</button>
+      <button class="filter-btn">EDA / Analytics</button>
+      <button class="filter-btn">Unsupervised</button>
+    </div>
 
-      <section class="project">
-        <img src="./images/61BHuMAz1OL.jpg" alt="Project 1" />
-        <h4>Enhanced radar detection</h4>
-        <p>Combines a camera with the radar and with Ai integration improves performance (Mock)</p>
-      </section>
+    <div class="project-detail-grid">
 
-      <section class="project">
-        <img src="./images/X9JvlhI.png" alt="Project 2" />
-        <h4>Trading MLL</h4>
-        <p>Entry level machine learning language built with my own data (Mock)</p>
-      </section>
+      <!-- ── 1. MACRO REGIME ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-orange">📈</div>
+          <div class="card-tags">
+            <span class="badge badge-orange">ML</span>
+            <span class="badge badge-cyan">XGBoost</span>
+            <span class="badge badge-blue">Backtesting</span>
+          </div>
+          <h3>Macro Regime Prediction Model</h3>
+        </div>
+        <div class="card-body">
+          <p>Preprocessed and validated 160,000+ rows of time-series data across 26 tickers spanning 25+ years (2000–2026). Engineered features for gap detection, volatility regime, and gamma proxy signals.</p>
+          <ul>
+            <li>Trained XGBoost classifier to filter trade signals on engineered macro features</li>
+            <li>Compared filtered vs unfiltered portfolio on Sharpe, drawdown, and total return</li>
+            <li>Built 5 multi-panel dashboards: equity curves, drawdown, annual returns, capital allocation</li>
+            <li>Automated ETL pipeline downloading, cleaning, and feature-engineering daily OHLCV data from yfinance</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">160k+ rows</span>
+          <span class="metric">26 tickers</span>
+          <span class="metric">25+ years (2000–2026)</span>
+          <span class="metric">5 dashboards</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · XGBoost · pandas · NumPy</span>
+        </div>
+      </div>
 
-      <section class="project">
-        <img src="./images/WM-stock-chart-scaled.png" alt="Project 3" />
-        <h4>Stock Chart</h4>
-        <p>View any companies stock chart via API with simple and responsive UI (Mock)</p>
-      </section>
+      <!-- ── 2. GAP-FADE ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">⚡</div>
+          <div class="card-tags">
+            <span class="badge badge-blue">Backtesting</span>
+            <span class="badge badge-green">Strategy</span>
+          </div>
+          <h3>Gap-Fade Strategy Backtest</h3>
+        </div>
+        <div class="card-body">
+          <p>Backtested a systematic gap-fade strategy across 26 tickers generating 6,500+ trades. Designed a capital recycling system that dramatically improved capital efficiency vs naive buy-and-hold.</p>
+          <ul>
+            <li>Achieved annualized Sharpe of 1.39 vs SPY's 0.68 (2.7× improvement)</li>
+            <li>Max drawdown of -0.3% vs SPY's -55.2% over the same period</li>
+            <li>Capital recycling system boosted portfolio returns up to 4× by redistributing idle allocations daily</li>
+            <li>Wrote automated ETL pipelines producing reproducible CSV outputs consumed by visualization layer</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">Sharpe 1.39</span>
+          <span class="metric">Max DD -0.3%</span>
+          <span class="metric">SPY DD -55.2%</span>
+          <span class="metric">6,500+ trades</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · pandas · NumPy</span>
+        </div>
+      </div>
 
-      <section class="project">
-        <img src="./images/set-parameters-dividend-yield.png" alt="Project 4" />
-        <h4>Black Sholes calculator</h4>
-        <p>Estimates the sweet spots for an options fully matured point(Mock)</p>
-      </section>
+      <!-- ── 3. OPTIONS ANALYSIS ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-green">📊</div>
+          <div class="card-tags">
+            <span class="badge badge-green">EDA</span>
+            <span class="badge badge-cyan">Analytics</span>
+          </div>
+          <h3>Options Trading Analysis</h3>
+        </div>
+        <div class="card-body">
+          <p>End-to-end analysis of 15 months of personal Webull options data (~1,153 raw rows). Built automated cleaning pipelines and implemented FIFO lot-matching to compute realized P&amp;L — a metric missing from the raw export.</p>
+          <ul>
+            <li>Automated ETL cleaning pipeline: removed canceled orders, resolved nulls, parsed datetimes</li>
+            <li>FIFO lot-matching to compute realized P&amp;L per symbol across 389 unique tickers</li>
+            <li>Identified NVDA as top performer (+$5.84 best trade) and flagged SPXW midday (10 AM–1 PM) as consistent loss driver</li>
+            <li>Built equity curve, day-of-week P&amp;L chart, holding-time box plot, and ticker profitability analysis</li>
+            <li>Revealed Thursday 9 AM as peak entry timing and April as the strongest month (+$11.66)</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">1,153 trades</span>
+          <span class="metric">389 unique tickers</span>
+          <span class="metric">15 months</span>
+          <span class="metric">FIFO P&amp;L</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · pandas · Matplotlib · Seaborn</span>
+        </div>
+      </div>
 
-      <section class="project">
-        <img src="./images/img_Order_book_buy_sell_above_each_other.png" alt="Project 5" />
-        <h4>Ordering book </h4>
-        <p>Ordering Book to showcase stock transactions(Mock)</p>
-      </section>
+      <!-- ── 4. TRADE CLUSTERING ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-purple">🔵</div>
+          <div class="card-tags">
+            <span class="badge badge-purple">Clustering</span>
+            <span class="badge badge-cyan">Unsupervised ML</span>
+            <span class="badge badge-blue">PCA</span>
+          </div>
+          <h3>Options Trade Clustering</h3>
+        </div>
+        <div class="card-body">
+          <p>Applied unsupervised learning to 208 completed round-trip options trades to discover natural groupings by profitability, holding period, and contract attributes — beyond what simple P&amp;L metrics reveal.</p>
+          <ul>
+            <li>Engineered 8 trade-level features: P&amp;L, profit %, hold time, buy/sell price, contract type, time-in-force</li>
+            <li>Compared K-Means (k=3,4) vs Ward Agglomerative clustering; selected k via elbow inertia sweep (k=2–10)</li>
+            <li>Identified a 19-trade cluster with 89.5% win rate and avg +$2.10 (+180% mean return) vs -7% to -14% in broader groups</li>
+            <li>PCA (2 components, ~57.7% variance) revealed visually separable cluster structure</li>
+            <li>Medium-hold cluster (~6.6 days) remained net negative, disproving that longer holds improve outcomes</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">208 round-trips</span>
+          <span class="metric">89.5% win rate (cluster 2)</span>
+          <span class="metric">PCA 57.7% var</span>
+          <span class="metric">k=3,4 compared</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · sklearn · KMeans · PCA</span>
+        </div>
+      </div>
+
+      <!-- ── 5. TRADE REGRESSION ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-red">📉</div>
+          <div class="card-tags">
+            <span class="badge badge-blue">Regression</span>
+            <span class="badge badge-orange">Random Forest</span>
+          </div>
+          <h3>P&amp;L Regression Analysis</h3>
+        </div>
+        <div class="card-body">
+          <p>Predicted continuous realized P&amp;L from trade-level features using scikit-learn regression models. Engineered a novel Revenge_Flag to isolate emotional trading sequences and quantify their effect on model accuracy.</p>
+          <ul>
+            <li>Engineered P&amp;L target and features including Hour, DayOfWeek, Side_Encoded, Avg_Price, Filled, Revenge_Flag</li>
+            <li>Linear regression baseline: MSE 0.067 (all trades) — hour and day-of-week as top predictors</li>
+            <li>Random Forest improved to MSE 0.062 / RMSE 0.248, outperforming the linear baseline</li>
+            <li>Subset excluding revenge trades yielded MSE 0.088 / RMSE 0.296, confirming revenge trades reduce error but also signal noise</li>
+            <li>Feature importance analysis: Hour, Side_Encoded, and DayOfWeek ranked as most predictive</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">RF MSE 0.062</span>
+          <span class="metric">RF RMSE 0.248</span>
+          <span class="metric">Linear MSE 0.067</span>
+          <span class="metric">Revenge_Flag engineered</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · sklearn · pandas · Seaborn</span>
+        </div>
+      </div>
+
+      <!-- ── 6. TRADE PREDICTION (CLASSIFICATION) ── -->
+      <div class="project-detail-card">
+        <div class="card-header">
+          <div class="card-icon icon-cyan">🤖</div>
+          <div class="card-tags">
+            <span class="badge badge-cyan">Classification</span>
+            <span class="badge badge-orange">ML</span>
+          </div>
+          <h3>Trade Profitability Classification</h3>
+        </div>
+        <div class="card-body">
+          <p>Binary classification pipeline to predict profitable vs unprofitable trades. Prototyped end-to-end ML workflow — feature engineering, scaling, model comparison, and evaluation — using personal options order data.</p>
+          <ul>
+            <li>Engineered features: is_buy, log price, normalized price from 751 filled order records</li>
+            <li>Applied StandardScaler and 80/20 train-test split for consistent evaluation</li>
+            <li>Compared Logistic Regression vs Random Forest Classifier (100 estimators) with full classification reports</li>
+            <li>Evaluated with confusion matrices, precision, recall, F1-score, and side-by-side accuracy comparison</li>
+            <li>End-to-end ML scaffold applicable to future work with realized P&amp;L as a true label</li>
+          </ul>
+        </div>
+        <div class="card-metrics">
+          <span class="metric">751 filled orders</span>
+          <span class="metric">LR vs RF classifier</span>
+          <span class="metric">Confusion matrices</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+          <span class="stack-list">Python · sklearn · pandas · Seaborn</span>
+        </div>
+      </div>
 
     </div>
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <p>&copy; 2025 Sairam Veerasurla</p>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/sairam-veerasurla/">Linkedin</a>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/sairam-veerasurla/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="mailto:vreeram@charlotte.edu">Email</a>
     </div>
+    <p>&copy; 2026 Sairam Veerasurla &mdash; Data Science &amp; Quant Trading</p>
   </footer>
 
 </body>
