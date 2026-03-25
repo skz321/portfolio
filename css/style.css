@@ -303,22 +303,44 @@ section { padding: 5rem 2rem; }
   border-color: var(--accent);
 }
 
-.project-img {
+/* Image container shared by home cards and detail cards */
+.project-img,
+.card-img {
   width: 100%;
   height: 175px;
-  object-fit: cover;
-  display: block;
-  background: var(--border);
-}
-
-.project-img-placeholder {
-  width: 100%;
-  height: 175px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface), var(--border));
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, var(--surface), var(--border));
+  font-size: 2.5rem;  /* emoji placeholder size */
+  color: var(--muted);
+}
+
+.card-img { height: 200px; }
+
+/* The actual screenshot sits on top of the gradient/emoji */
+.project-img img,
+.card-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Broken / missing images are simply hidden — gradient fallback shows */
+.project-img img[hidden],
+.card-img img[hidden] { display: none; }
+
+/* SVG placeholder icon */
+.img-ph {
+  width: 52px;
+  height: auto;
+  color: var(--border);
+  opacity: 0.6;
 }
 
 .project-body {
